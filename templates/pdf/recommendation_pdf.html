@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Recomendação de PC</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* Estilos específicos para o PDF, se necessário */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #0f172a;
+        }
+
+        .pdf-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1f2b85;
+        }
+
+        .recs-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .recs-list,
+        .recs-shops {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .recs-summary {
+            width: 100%;
+            margin-top: 30px;
+            border-top: 2px solid #e0e6ed;
+            padding-top: 15px;
+        }
+
+        .shop-card {
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .summary-price {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1f2b85;
+            margin-bottom: 10px;
+        }
+
+        .recs-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .recs-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pdf-header">
+        <h1>Sua Recomendação de PC Ideal</h1>
+        <p>Baseado nas suas escolhas: Orçamento **{{ budget }}**, Uso **{{ usage }}**, Prioridade **{{ priority }}**</p>
+    </div>
+
+    <div class="recs-grid">
+
+        <div class="recs-list">
+            <h3>Lista de Peças Recomendadas</h3>
+            <ul>
+                {% for part in recommendation.parts %}
+                <li>{{ part }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="recs-shops">
+            <h3>Onde Comprar</h3>
+            {% for store in stores %}
+            <div class="shop-card">
+                <h3>{{ store.name }}</h3>
+                <p>{{ store.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="recs-summary">
+        <h3>Resumo da Compra</h3>
+        <p class="summary-price">Preço Estimado Total: **{{ recommendation.price }}**</p>
+        <p>{{ recommendation.summaryText }}</p>
+    </div>
+</body>
+
+</html>

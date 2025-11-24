@@ -1,0 +1,206 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BuildMyPCIdeal — Monte ou Melhore seu PC</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <div class="brand">BuildMyPCIdeal</div>
+            <nav class="top-nav">
+                <a href="#inicio">Início</a>
+                <a href="#how">Como funciona</a>
+                <a href="#quiz">Questionário</a>
+                <a href="#tutorial">Tutorial</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero-section">
+            <div class="container hero">
+                <div class="hero-left">
+                    <h1>Monte ou Melhore<br><span>Seu PC</span></h1>
+                    <p class="lead">Receba recomendações personalizadas de peças e descubra as melhores lojas para
+                        montar seu computador ideal.</p>
+                    <div class="hero-actions">
+                        <a class="btn-primary" href="#quiz">Iniciar Questionário</a>
+                        <a class="link-muted" href="#how">Como funciona</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <img src="{% static 'img/pc-gamer.png' %}" alt="Computador gamer" class="hero-image" />
+                </div>
+            </div>
+        </section>
+
+        <section id="how" class="how">
+            <div class="container">
+                <h2>Como funciona</h2>
+                <div class="how-grid">
+                    <div class="how-card">
+                        <h4>1. Responda ao questionário</h4>
+                        <p>Conte-nos o tipo de computador que deseja montar ou melhorar.</p>
+                    </div>
+                    <div class="how-card">
+                        <h4>2. Receba recomendações</h4>
+                        <p>Veja as melhores combinações de peças para o seu orçamento e uso.</p>
+                    </div>
+                    <div class="how-card">
+                        <h4>3. Encontre as melhores lojas</h4>
+                        <p>Descubra onde comprar com o melhor preço e segurança.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quiz" class="quiz">
+            <div class="container">
+                <h2>Questionário</h2>
+                <form id="quiz-form" class="quiz-form-compact">
+                    <label for="budget">Faixa de preço</label>
+                    <select name="budget" id="budget">
+                        <option value="1000-2500">1.000 à 2.500</option>
+                        <option value="2500-4000">2.500 à 4.000</option>
+                        <option value="4000-6000">4.000 à 6.000</option>
+                        <option value="6000+">6.000+</option>
+                    </select>
+
+                    <div class="quiz-row">
+                        <div class="input-group">
+                            <label class="group-title">Tipo de Uso</label>
+                            <label><input type="radio" name="usage" value="jogos" required> Jogos</label>
+                            <label><input type="radio" name="usage" value="trabalho"> Trabalho</label>
+                            <label><input type="radio" name="usage" value="hibrido"> Híbrido</label>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="group-title">Quer Priorizar</label>
+                            <label><input type="radio" name="priority" value="desempenho" required> Desempenho</label>
+                            <label><input type="radio" name="priority" value="custo"> Custo-Benefício</label>
+                            <label><input type="radio" name="priority" value="silencio"> Silêncio / Refrigeração</label>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" type="submit">Gerar Recomendações</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="recs" class="recs">
+            <div class="container">
+                <h2>Sua Configuração Ideal</h2>
+                <div id="recommendation-output" class="recs-wrapper">
+                    <div class="recs-grid">
+                        
+                        <div class="recs-list">
+                            <h3>Lista de Peças Recomendadas</h3>
+                            <ul>
+                                <li>**Processador:** AMD Ryzen 5 5600X</li>
+                                <li>**Placa Mãe:** B550M AORUS Elite</li>
+                                <li>**Memória RAM:** 16GB (2x8GB) DDR4 3200MHz</li>
+                                <li>**Placa de Vídeo:** NVIDIA RTX 3060 12GB</li>
+                                <li>**Armazenamento:** SSD NVMe M.2 1TB</li>
+                                <li>**Fonte:** 550W 80 Plus Bronze</li>
+                                <li>**Gabinete:** TGT Stratum Lateral Vidro</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="recs-shops">
+                            <h3>Onde Comprar</h3>
+                            <div class="shop-card">
+                                <h4>Loja A (Custo-Benefício)</h4>
+                                <p>Melhores preços no Pix e marcas próprias.</p>
+                                <a href="https://www.pichau.com.br/" target="_blank" class="link-muted">Ver na Pichau</a>
+                            </div>
+                            <div class="shop-card">
+                                <h4>Loja B (Melhor Suporte)</h4>
+                                <p>Serviço de montagem e certificação de PCs.</p>
+                                <a href="https://www.kabum.com.br/" target="_blank" class="link-muted">Ver na KaBuM!</a>
+                            </div>
+                            <div class="shop-card">
+                                <h4>Loja C (Pagamento Flexível)</h4>
+                                <p>Parcelamento em até 3 cartões de crédito.</p>
+                                <a href="https://www.dell.com/pt-br/" target="_blank" class="link-muted">Ver na Dell</a>
+                            </div>
+                        </div>
+
+                        <div class="recs-summary">
+                            <h3>Resumo da Compra</h3>
+                            <p class="summary-price">Preço Estimado Total: **R$ 4.850,00**</p>
+                            <p class="muted">Esta configuração foi otimizada para o seu perfil. Para ver a lista completa de lojas e preços, clique em Exportar.</p>
+                            
+                            <a href="#" class="btn-primary" style="margin-bottom: 10px;">Comprar Peças Agora</a>
+                            
+                            <a href="#" id="export-pdf-btn" class="btn-secondary" style="width: 100%;">
+                                Exportar para PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="tutorial" class="tutorial">
+            <div class="container">
+                <h2>Tutorial de montagem</h2>
+                <div class="tutorial-content">
+                    <div class="tutorial-video">
+                        <a href="https://www.youtube.com/watch?v=Rc2W2ADQDsg" target="_blank"
+                            style="display: block; position: relative; height: 0; padding-bottom: 56.25%; background: #000; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 0, 0, .1); text-align: center; text-decoration: none;">
+                            <div
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; background: rgba(0, 0, 0, 0.7);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" fill="currentColor"
+                                    viewBox="0 0 16 16">
+                                    <path
+                                        d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.79 5.093A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814l-3.5-2.5z" />
+                                </svg>
+                                <p style="margin-top: 10px; font-weight: 600;">Assistir o Tutorial no YouTube</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="tutorial-article">
+                        <label>Artigo</label>
+                        <div class="article-box">
+                            <p class="article-text">Aprenda passo a passo como montar seu computador com segurança e
+                                eficiência. Assista ao vídeo ao
+                                lado e confira o artigo completo com dicas e cuidados importantes.</p>
+                            <a href="https://br.crucial.com/articles/pc-builders/how-to-build-a-computer"
+                                class="link-muted">Ler Artigo Completo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato" class="site-footer">
+        <div class="container footer-inner">
+            <h2>Contato</h2>
+            <form id="contact-form" class="contact-form">
+                <input type="text" id="contact-name" placeholder="Nome" required />
+                <input type="email" id="contact-email" placeholder="Email" required />
+                <textarea id="contact-message" placeholder="Mensagem" rows="4" required></textarea>
+                <button class="btn-primary" type="submit">Enviar por WhatsApp</button>
+            </form>
+            <p class="copyright">© 2025 BuildMyPCIdeal — Protótipo</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>
